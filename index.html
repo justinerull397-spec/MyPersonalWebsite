@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fdfbf8" />
+    <title>Justine Edwin V. Rull — Computer Science Student</title>
+    <meta
+      name="description"
+      content="Justine Edwin V. Rull is a Design and Computer Science student at Catanduanes State University (CatSU). Explore his projects, skills, and experience."
+    />
+    <script>
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem("justine-portfolio-theme");
+        } catch (error) {
+          console.warn("Unable to read the saved color theme; using the system preference.", error);
+        }
+        if (theme !== "light" && theme !== "dark") theme = "dark";
+        document.documentElement.dataset.theme = theme;
+        if (new URLSearchParams(location.search).has("mobile-preview")) {
+          document.documentElement.classList.add("mobile-preview-mode");
+        }
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#13100e" : "#fdfbf8";
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:opsz,wght@5..120,500;5..120,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./index.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Justine Edwin V. Rull",
+        "jobTitle": "Computer Science Student",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Catanduanes State University"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Catanduanes",
+          "addressCountry": "Philippines"
+        },
+        "knowsAbout": ["Product Design", "Computer Science", "Prototyping", "User Research"]
+      }
+    </script>
+  </head>
+  <body class="intro-open">
+    <div class="intro-screen" id="intro-screen" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+      <div class="intro-floats" aria-hidden="true">
+        <span class="intro-float intro-float-orbit"></span>
+        <span class="intro-float intro-float-dot"></span>
+        <span class="intro-float intro-float-diamond"></span>
+        <span class="intro-float intro-float-ring"></span>
+        <span class="intro-float intro-float-star">✳</span>
+      </div>
+      <div class="intro-content">
+        <span class="intro-mark" aria-hidden="true"><img src="./assets/jr-brand-mark.png" alt="" /></span>
+        <p class="intro-eyebrow">CATANDUANES STATE UNIVERSITY</p>
+        <h1 id="intro-title">Justine’s<br /><em>Personal Website</em></h1>
+        <p class="intro-message">Computer Science student · Lazy but with big dreams</p>
+        <div class="intro-progress" aria-hidden="true"><span></span></div>
+        <button class="intro-skip" type="button">Skip intro</button>
+      </div>
+    </div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <a class="identity" href="#home" aria-label="Justine Edwin V. Rull, home">
+        <span class="identity-mark"><img src="./assets/jr-brand-mark.png" alt="" /></span>
+        <span class="identity-copy"><strong>Justine Rull</strong><small>STUDENT</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-home" href="#home" aria-current="page">Home</a>
+        <a href="#profile-showcase">Projects</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Journey</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="mobile-preview-trigger" type="button" aria-label="Preview the whole website in mobile view" title="Preview mobile view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2" /><path d="M10 5h4M11 18.5h2" /></svg>
+        </button>
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="true">
+          <span class="theme-icon" aria-hidden="true">☀</span>
+          <span class="theme-label">Light mode</span>
+        </button>
+        <a class="header-cta" href="mailto:justinerull397@gmail.com">Say hello</a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero page-width" id="home">
+        <div class="hero-copy">
+          <p class="hero-greeting">Hello, I’m Justine —</p>
+          <h1>ComSci Student<br /><span class="hero-tagline" aria-live="off">Fast Learner</span></h1>
+          <p class="hero-description">
+            Second-year Computer Science student at Catanduanes State University (CatSU). Turning curiosity into clean, responsive web experiences — one line of code at a time.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#profile-showcase"><span aria-hidden="true">♧</span> View my work</a>
+            <a class="button button-outline" href="#education"><span aria-hidden="true">⇩</span> My journey</a>
+          </div>
+          <div class="social-row">
+            <span>FIND ME</span><i aria-hidden="true"></i>
+            <a href="mailto:justinerull397@gmail.com" aria-label="Email Justine">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h16.5v12.5H3.75z" /><path d="m4.5 7 7.5 6 7.5-6" /></svg>
+            </a>
+            <a href="https://www.facebook.com/share/1D2GcFkdAb/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="brand-icon-fill" d="M13.7 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5H17V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.5V13h2.8v8z" /></svg>
+            </a>
+            <a href="https://www.instagram.com/_xsauztin?stkn=aW5hYTU4NjJuNmhl" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.75" y="3.75" width="16.5" height="16.5" rx="4.5" /><circle cx="12" cy="12" r="3.8" /><circle class="brand-icon-fill" cx="17.5" cy="6.8" r="1.15" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <div class="portrait-floats" aria-hidden="true">
+            <span class="portrait-float portrait-float-orbit"></span>
+            <span class="portrait-float portrait-float-spark">✦</span>
+            <span class="portrait-float portrait-float-dot"></span>
+          </div>
+          <div class="photo-frame" aria-hidden="true"></div>
+          <img
+            src="./assets/justine-portrait.png"
+            alt="Justine, a Catanduanes State University computer science student"
+            fetchpriority="high"
+          />
+        </div>
+      </section>
+
+      <section class="stats-section page-width" aria-label="Student highlights">
+        <div class="stat-card"><span class="stat-icon" aria-hidden="true">◷</span><strong>2nd</strong><small>Year student</small></div>
+        <div class="stat-card"><span class="stat-icon" aria-hidden="true">▱</span><strong>1</strong><small>Featured projects</small></div>
+        <div class="stat-card"><span class="stat-icon" aria-hidden="true">⌂</span><strong>CatSU</strong><small>Where I learn</small></div>
+      </section>
+
+      <section class="profile-showcase section-pad" id="profile-showcase" aria-labelledby="profile-showcase-title">
+        <div class="page-width profile-showcase-shell">
+          <div class="profile-hero">
+            <h2 id="profile-showcase-title">Portfolio Showcase</h2>
+            <p>Explore my journey through projects, certifications, and technical expertise.</p>
+
+            <div class="profile-tabs" aria-label="Portfolio categories">
+              <button type="button" class="profile-tab is-active" data-tab="projects">Projects</button>
+              <button type="button" class="profile-tab" data-tab="certificates">Certificates</button>
+            </div>
+          </div>
+
+          <div class="profile-content">
+            <article class="profile-panel is-active" data-panel="projects">
+              <button class="project-entry" type="button" aria-expanded="false" aria-controls="project-portfolio-detail">
+                <span class="project-entry-preview" aria-hidden="true">
+                  <span class="project-entry-preview-title">Student<br /><em>Developer</em></span>
+                  <span class="project-entry-preview-image"><img src="./assets/justine-portrait.png" alt="" /></span>
+                </span>
+                <span class="project-entry-info">
+                  <span class="project-entry-category">FEATURED PROJECT · 2026</span>
+                  <strong>Personal Website</strong>
+                  <span class="project-entry-description">Explore the design, technologies, and key features behind this portfolio.</span>
+                  <span class="project-entry-open">Open project <span aria-hidden="true">↗</span></span>
+                </span>
+              </button>
+
+              <div class="project-detail" id="project-portfolio-detail" hidden>
+              <div class="profile-card project-portfolio-card">
+                <div class="project-portfolio-layout">
+                  <div class="project-portfolio-copy">
+                    <button class="project-portfolio-back" type="button">← Back to projects</button>
+                    <h3>Personal Website</h3>
+                    <p class="project-portfolio-description">A personal website shares my work, skills, and goals, helping others learn who I am and what I can do.</p>
+
+                    <div class="project-portfolio-metrics">
+                      <div><span class="metric-icon" aria-hidden="true">⟡</span><strong>3</strong><small>Technologies Used</small></div>
+                      <div><span class="metric-icon" aria-hidden="true">✦</span><strong>3</strong><small>Key Features</small></div>
+                    </div>
+
+                  </div>
+
+                  <div class="project-portfolio-preview">
+                    <div class="preview-device-toggle" role="group" aria-label="Preview website layout">
+                      <button class="is-active" type="button" data-preview-device="desktop" aria-pressed="true">Desktop</button>
+                      <button type="button" data-preview-device="mobile" aria-pressed="false">Mobile</button>
+                    </div>
+                    <div class="project-portfolio-screen">
+                      <div class="project-portfolio-screen-top">
+                        <span class="screen-dot"></span>
+                        <span class="screen-dot"></span>
+                        <span class="screen-dot"></span>
+                      </div>
+                      <div class="project-portfolio-screen-body">
+                        <div class="project-portfolio-title">Student<br /><span>Developer</span></div>
+                        <div class="project-portfolio-thumb"><img src="./assets/justine-portrait.png" alt="" /></div>
+                      </div>
+                    </div>
+
+                    <div class="project-portfolio-feature-box">
+                      <h4>Key Features</h4>
+                      <ul>
+                        <li>Responsive on mobile, tablet, and desktop</li>
+                        <li>Working navigation and interactive project details</li>
+                        <li>Accessible controls with light and dark themes</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </article>
+
+            <article class="profile-panel" data-panel="certificates">
+              <div class="profile-card certificate-card">
+                <div class="certificate-copy">
+                  <p class="certificate-eyebrow">TESDA · NATIONAL CERTIFICATE II</p>
+                  <h3>Computer Systems Servicing</h3>
+                  <p>National Certificate II recognizing practical skills in setting up, maintaining, and troubleshooting computer systems.</p>
+                  <div class="certificate-specialty">
+                    <h4>Core competencies</h4>
+                    <ul>
+                      <li>Install and configure computer systems</li>
+                      <li>Set up and configure computer networks</li>
+                      <li>Set up and configure computer servers</li>
+                      <li>Maintain and repair computer systems and networks</li>
+                    </ul>
+                  </div>
+                  <dl class="certificate-details">
+                    <div><dt>Issued</dt><dd>May 21, 2024</dd></div>
+                    <div><dt>Valid through</dt><dd>May 20, 2029</dd></div>
+                  </dl>
+                  <a class="certificate-view" href="./assets/tesda-computer-systems-servicing-nc-ii.png" target="_blank" rel="noopener noreferrer">
+                    View full certificate <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <a class="certificate-image-link" href="./assets/tesda-computer-systems-servicing-nc-ii.png" target="_blank" rel="noopener noreferrer" aria-label="Open full TESDA National Certificate II in Computer Systems Servicing">
+                  <img class="certificate-image" src="./assets/tesda-computer-systems-servicing-nc-ii.png" alt="TESDA National Certificate II in Computer Systems Servicing awarded to Justine Edwin V. Rull, issued May 21, 2024 and valid until May 20, 2029" loading="lazy" />
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section section-pad page-width" id="about">
+        <div class="about-heading">
+          <p class="eyebrow">— ABOUT ME</p>
+          <h2>A student who love to <em>explore.</em></h2>
+          <p>I blend classroom fundamentals with hands-on projects, so every concept I learn turns into something I can actually ship.</p>
+        </div>
+        <div class="about-main">
+          <div class="about-photo">
+            <img
+              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=1100&amp;q=85"
+              alt="Laptop with code open on a welcoming home workspace"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-copy">
+            <p>I am a Computer Science student who loves building things for the web. I enjoy the moment an idea becomes a working interface, and I keep chasing that feeling through every project I take on.</p>
+            <p>When I’m not studying, you’ll find me experimenting with new frameworks, refining side projects, or helping classmates debug their first websites. I care about code that is readable, interfaces that feel effortless, and details that make a page memorable.</p>
+            <div class="about-details">
+              <div><span aria-hidden="true">⌖</span><p><small>BASED IN</small><strong>Catanduanes, Philippines</strong></p></div>
+              <div><span aria-hidden="true">◇</span><p><small>STUDYING</small><strong>BS Computer Science · CatSU</strong></p></div>
+              <div><span aria-hidden="true">✉</span><p><small>EMAIL</small><strong><a href="mailto:justinerull397@gmail.com">justinerull397@gmail.com</a></strong></p></div>
+              <div><span aria-hidden="true">◎</span><p><small>YEAR</small><strong>Second-year student</strong></p></div>
+            </div>
+          </div>
+        </div>
+        <div class="about-skills" aria-label="What I focus on">
+          <article>
+            <span aria-hidden="true">▦</span>
+            <h3>Exploring Ideas</h3>
+            <p>I enjoy turning curiosity into creative concepts and trying new ways to make them work.</p>
+          </article>
+          <article>
+            <span aria-hidden="true">▯</span>
+            <h3>Trying New Things</h3>
+            <p>I love learning fresh tools, testing new ideas, and improving through every experiment.</p>
+          </article>
+          <article>
+            <span aria-hidden="true">◉</span>
+            <h3>Making It Real</h3>
+            <p>From rough thoughts to polished work, I enjoy building things that feel useful and personal.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="skills-section section-pad" id="skills">
+        <div class="page-width">
+          <div class="section-heading">
+            <div><p class="eyebrow">Tools of the trade</p><h2>What a student can <em>bring.</em></h2></div>
+            <p class="section-intro">A growing toolkit for turning ideas into clear, useful experiences.</p>
+          </div>
+          <div class="skills-grid">
+            <article><span class="skill-number">01</span><h3>Product &amp; design</h3><p>Ideas · Prototyping · Wireframing · Research · Interaction design</p></article>
+            <article><span class="skill-number">02</span><h3>Code &amp; technology</h3><p>HTML &amp; CSS · JavaScript · React · Python · Git</p></article>
+            <article><span class="skill-number">03</span><h3>Working together</h3><p>Communication · Curiosity · Feedback · Teamwork</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="education-section section-pad page-width" id="education">
+        <div class="education-heading"><p class="eyebrow">The learning part</p><h2>Currently in<br /><em>CATSU</em></h2></div>
+        <div class="education-card">
+          <img class="school-mark" src="./assets/catsu-seal.png" alt="Catanduanes State University seal" />
+          <div class="school-details"><span>2ND YEAR · CATANDUANES, PH</span><h3>Catanduanes State University (CatSU)</h3><p>B.S. in Information · Design &amp; Computer Science</p></div>
+        </div>
+      </section>
+
+      <section class="reviews-section section-pad page-width" id="reviews">
+        <p class="eyebrow">Reviews</p>
+        <h2>Good work comes from<br /><em>good collaboration.</em></h2>
+        <p class="reviews-note">Project feedback and recommendations will be added here as I continue building and collaborating.</p>
+        <div class="reviews-feedback">
+          <form class="rating-form" id="rating-form">
+            <fieldset class="rating-fieldset">
+              <legend>How would you rate my portfolio?</legend>
+              <div class="rating-stars">
+                <input id="rating-1" type="radio" name="rating" value="1" aria-label="1 star" required />
+                <label for="rating-1"><span aria-hidden="true">★</span></label>
+                <input id="rating-2" type="radio" name="rating" value="2" aria-label="2 stars" />
+                <label for="rating-2"><span aria-hidden="true">★</span></label>
+                <input id="rating-3" type="radio" name="rating" value="3" aria-label="3 stars" />
+                <label for="rating-3"><span aria-hidden="true">★</span></label>
+                <input id="rating-4" type="radio" name="rating" value="4" aria-label="4 stars" />
+                <label for="rating-4"><span aria-hidden="true">★</span></label>
+                <input id="rating-5" type="radio" name="rating" value="5" aria-label="5 stars" />
+                <label for="rating-5"><span aria-hidden="true">★</span></label>
+              </div>
+            </fieldset>
+            <button class="button button-primary rating-submit" type="submit">Send my rating <span aria-hidden="true">↗</span></button>
+            <p class="rating-note" id="rating-note">Your email app will open so you can send your rating.</p>
+          </form>
+          <form class="suggestion-form" id="suggestion-form">
+            <label for="suggestion-message">Have a suggestion?</label>
+            <textarea id="suggestion-message" name="suggestion" rows="3" placeholder="Tell me what I could improve..." required></textarea>
+            <button class="button button-primary rating-submit" type="submit">Send suggestion <span aria-hidden="true">↗</span></button>
+            <p class="rating-note" id="suggestion-note">Your email app will open with your suggestion ready to send.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <div class="page-width contact-inner">
+          <div class="contact-intro">
+            <p class="eyebrow">— Contact</p>
+            <h2>Let’s build something <em>together.</em></h2>
+            <p>Have a project, an internship opening, or just want to say hi? Drop a message and I’ll get back to you soon.</p>
+          </div>
+          <div class="contact-layout">
+            <div class="contact-sidebar">
+              <div class="contact-details">
+                <h3>Contact details</h3>
+                <p>Prefer a direct line? Reach me through any of these.</p>
+                <a class="contact-detail" href="mailto:justinerull397@gmail.com">
+                  <span class="contact-detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M3.5 5.5h17v13h-17z" /><path d="m4.5 6.5 7.5 6 7.5-6" /></svg>
+                  </span>
+                  <span><small>Email</small><strong>justinerull397@gmail.com</strong></span>
+                </a>
+                <div class="contact-detail">
+                  <span class="contact-detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.3" /></svg>
+                  </span>
+                  <span><small>Location</small><strong>Catanduanes, Philippines</strong></span>
+                </div>
+                <div class="contact-detail">
+                  <span class="contact-detail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12" /><path d="M9 20v-7h6v7M3 20h18" /></svg>
+                  </span>
+                  <span><small>Studying</small><strong>Computer Science · CatSU</strong></span>
+                </div>
+              </div>
+              <div class="contact-social">
+                <p>Follow along</p>
+                <div class="contact-social-links">
+                  <a href="mailto:justinerull397@gmail.com" aria-label="Email Justine">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h16.5v12.5H3.75z" /><path d="m4.5 7 7.5 6 7.5-6" /></svg>
+                  </a>
+                  <a href="https://www.facebook.com/share/1D2GcFkdAb/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="brand-icon-fill" d="M13.7 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5H17V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.5V13h2.8v8z" /></svg>
+                  </a>
+                  <a href="https://www.instagram.com/_xsauztin?stkn=aW5hYTU4NjJuNmhl" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.75" y="3.75" width="16.5" height="16.5" rx="4.5" /><circle cx="12" cy="12" r="3.8" /><circle class="brand-icon-fill" cx="17.5" cy="6.8" r="1.15" /></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <form class="contact-form" id="contact-form">
+              <div class="form-row">
+                <label>Your name<input name="name" autocomplete="name" placeholder="Your name" required /></label>
+                <label>Email address<input type="email" name="email" autocomplete="email" placeholder="justinerull397@gmail.com" required /></label>
+              </div>
+              <label>Subject<input name="subject" placeholder="Project inquiry" required /></label>
+              <label>Message<textarea name="message" rows="5" placeholder="Tell me a little about what you have in mind..." required></textarea></label>
+              <button class="button button-primary contact-submit" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-3.5-7.3L3 10.2 21 3Z" /><path d="m10.3 13.7 5-5" /></svg>
+                Send Message
+              </button>
+              <p class="form-note">Submitting opens your email app with the message ready to send.</p>
+            </form>
+          </div>
+        </div>
+        <a class="back-to-top" href="#home" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-7 7 7M12 7v13" /></svg></a>
+      </section>
+    </main>
+
+    <footer class="site-footer page-width">
+      <a class="identity footer-identity" href="#home"><span class="identity-mark"><img src="./assets/jr-brand-mark.png" alt="" /></span><span class="identity-copy"><strong>Justine Rull</strong><small>STUDENT</small></span></a>
+      <p>Designed with curiosity in Catanduanes, Philippines.</p>
+      <p>© 2026 Justine Edwin V. Rull</p>
+    </footer>
+    <div class="mobile-preview-modal" id="mobile-preview-modal" role="dialog" aria-modal="true" aria-label="Whole website mobile preview" hidden>
+      <button class="mobile-preview-backdrop" type="button" aria-label="Close mobile preview"></button>
+      <div class="mobile-device-frame">
+        <div class="mobile-device-top" aria-hidden="true"><span></span></div>
+        <button class="mobile-preview-close" type="button" aria-label="Close mobile preview" title="Close preview">×</button>
+        <iframe class="mobile-preview-frame" title="Full website in mobile view" src="about:blank"></iframe>
+      </div>
+    </div>
+    <script>
+      const themeToggle = document.querySelector(".theme-toggle");
+      const themeIcon = themeToggle.querySelector(".theme-icon");
+      const themeLabel = themeToggle.querySelector(".theme-label");
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.dataset.theme = theme;
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+        themeToggle.title = `Switch to ${isDark ? "light" : "dark"} mode`;
+        themeIcon.textContent = isDark ? "☀" : "☾";
+        themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
+        themeColor.content = isDark ? "#13100e" : "#fdfbf8";
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem("justine-portfolio-theme", nextTheme);
+        } catch (error) {
+          console.warn("Unable to save the color theme; the selection will last for this page view.", error);
+        }
+      });
+
+      applyTheme(document.documentElement.dataset.theme);
+
+      const heroTagline = document.querySelector(".hero-tagline");
+      const heroTaglines = [
+        "Fast Learner",
+        "Willing to Learn",
+        "Explore Freely",
+        "Lazy but with Big Dreams",
+        "Learn from Mistakes"
+      ];
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let taglineIndex = 0;
+
+      if (!reduceMotion.matches) {
+        window.setInterval(() => {
+          taglineIndex = (taglineIndex + 1) % heroTaglines.length;
+          heroTagline.classList.remove("is-changing");
+          heroTagline.textContent = heroTaglines[taglineIndex];
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => heroTagline.classList.add("is-changing"));
+          });
+        }, 2800);
+      }
+
+      const showcaseTabs = document.querySelectorAll(".profile-tab");
+      const showcasePanels = document.querySelectorAll(".profile-panel");
+
+      showcaseTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.tab;
+
+          showcaseTabs.forEach((button) => {
+            button.classList.toggle("is-active", button === tab);
+          });
+
+          showcasePanels.forEach((panel) => {
+            panel.classList.toggle("is-active", panel.dataset.panel === target);
+          });
+        });
+      });
+
+      const projectEntry = document.querySelector(".project-entry");
+      const projectDetail = document.querySelector("#project-portfolio-detail");
+      const projectBack = projectDetail.querySelector(".project-portfolio-back");
+
+      projectEntry.addEventListener("click", () => {
+        projectEntry.hidden = true;
+        projectDetail.hidden = false;
+        projectEntry.setAttribute("aria-expanded", "true");
+        projectBack.focus();
+      });
+
+      projectBack.addEventListener("click", () => {
+        projectBack.disabled = true;
+        projectDetail.classList.add("is-closing");
+        projectEntry.setAttribute("aria-expanded", "false");
+      });
+
+      projectDetail.addEventListener("animationend", (event) => {
+        if (event.target !== projectDetail || event.animationName !== "project-detail-exit") return;
+        projectDetail.classList.remove("is-closing");
+        projectDetail.hidden = true;
+        projectBack.disabled = false;
+        projectEntry.hidden = false;
+        projectEntry.focus();
+      });
+
+      const previewDeviceToggle = document.querySelector(".preview-device-toggle");
+      const projectPreview = document.querySelector(".project-portfolio-preview");
+      previewDeviceToggle.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-preview-device]");
+        if (!button) return;
+        const isMobile = button.dataset.previewDevice === "mobile";
+        projectPreview.classList.toggle("is-mobile-preview", isMobile);
+        previewDeviceToggle.querySelectorAll("[data-preview-device]").forEach((option) => {
+          const isSelected = option === button;
+          option.classList.toggle("is-active", isSelected);
+          option.setAttribute("aria-pressed", String(isSelected));
+        });
+      });
+
+      const mobilePreviewTrigger = document.querySelector(".mobile-preview-trigger");
+      const mobilePreviewModal = document.querySelector("#mobile-preview-modal");
+      const mobilePreviewFrame = mobilePreviewModal.querySelector(".mobile-preview-frame");
+      const mobilePreviewClose = mobilePreviewModal.querySelector(".mobile-preview-close");
+      const mobilePreviewInertTargets = [
+        document.querySelector(".skip-link"),
+        document.querySelector(".site-header"),
+        document.querySelector("main"),
+        document.querySelector(".site-footer")
+      ];
+      const isMobilePreviewPage = document.documentElement.classList.contains("mobile-preview-mode");
+
+      function closeMobilePreview() {
+        if (mobilePreviewModal.hidden) return;
+        mobilePreviewModal.hidden = true;
+        document.body.classList.remove("mobile-preview-open");
+        mobilePreviewFrame.src = "about:blank";
+        mobilePreviewInertTargets.forEach((target) => { target.inert = false; });
+        mobilePreviewTrigger.focus();
+      }
+
+      if (isMobilePreviewPage) {
+        document.querySelector("#intro-screen").hidden = true;
+        document.body.classList.remove("intro-open");
+      } else {
+        mobilePreviewTrigger.addEventListener("click", () => {
+          mobilePreviewModal.hidden = false;
+          document.body.classList.add("mobile-preview-open");
+          mobilePreviewInertTargets.forEach((target) => { target.inert = true; });
+          mobilePreviewFrame.src = `${window.location.pathname}?mobile-preview=1#home`;
+          mobilePreviewClose.focus();
+        });
+        mobilePreviewClose.addEventListener("click", closeMobilePreview);
+        mobilePreviewModal.querySelector(".mobile-preview-backdrop").addEventListener("click", closeMobilePreview);
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") closeMobilePreview();
+        });
+      }
+
+      const introScreen = document.querySelector("#intro-screen");
+      const introSkip = introScreen.querySelector(".intro-skip");
+      const introInertTargets = [
+        document.querySelector(".skip-link"),
+        document.querySelector(".site-header"),
+        document.querySelector("main"),
+        document.querySelector(".site-footer")
+      ];
+      let introTimer;
+
+      function dismissIntro() {
+        if (introScreen.classList.contains("is-leaving")) return;
+        window.clearTimeout(introTimer);
+        introScreen.classList.add("is-leaving");
+        introScreen.setAttribute("aria-hidden", "true");
+        introInertTargets.forEach((target) => { target.inert = false; });
+        document.body.classList.remove("intro-open");
+        window.setTimeout(() => { introScreen.hidden = true; }, 550);
+      }
+
+      if (!isMobilePreviewPage) {
+        introInertTargets.forEach((target) => { target.inert = true; });
+        introSkip.addEventListener("click", dismissIntro);
+        introSkip.focus();
+        introTimer = window.setTimeout(
+          dismissIntro,
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1200 : 3400
+        );
+      }
+
+      document.querySelector("#contact-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const values = new FormData(form);
+        const subject = String(values.get("subject")).trim();
+        const body = [
+          `Name: ${String(values.get("name")).trim()}`,
+          `Email: ${String(values.get("email")).trim()}`,
+          "",
+          String(values.get("message")).trim()
+        ].join("\n");
+        window.location.href = `mailto:justinerull397@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+
+      document.querySelector("#rating-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const rating = new FormData(form).get("rating");
+        if (!rating) return;
+        const subject = "Portfolio rating";
+        const body = `I rate your portfolio ${rating} out of 5 stars.`;
+        document.querySelector("#rating-note").textContent = "Your email app should open with your rating ready to send.";
+        window.location.href = `mailto:justinerull397@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+
+      document.querySelector("#suggestion-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const suggestion = new FormData(event.currentTarget).get("suggestion");
+        if (typeof suggestion !== "string" || !suggestion.trim()) return;
+        const subject = "Portfolio suggestion";
+        const body = suggestion.trim();
+        document.querySelector("#suggestion-note").textContent = "Your email app should open with your suggestion ready to send.";
+        window.location.href = `mailto:justinerull397@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+
+      const ratingStars = document.querySelector(".rating-stars");
+      ratingStars.addEventListener("change", (event) => {
+        if (event.target.name !== "rating") return;
+        const value = Number(event.target.value);
+        ratingStars.querySelectorAll("label").forEach((label, index) => {
+          label.classList.toggle("is-selected", index < value);
+        });
+      });
+
+      const revealTargets = document.querySelectorAll(
+        ".project-card, .profile-hero, .project-entry, .project-portfolio-card, .about-section, .about-skills article, .skills-section, .skills-grid article, .education-section, .education-card, .reviews-section, .contact-inner, .stat-card"
+      );
+      function startRevealAnimations() {
+        if (document.visibilityState !== "visible") return;
+        document.removeEventListener("visibilitychange", startRevealAnimations);
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+
+        revealTargets.forEach((target) => target.classList.add("reveal-target"));
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealTargets.forEach((target) => revealObserver.observe(target));
+      }
+
+      if (document.visibilityState === "visible") {
+        startRevealAnimations();
+      } else {
+        document.addEventListener("visibilitychange", startRevealAnimations);
+      }
+    </script>
+  </body>
+</html>
