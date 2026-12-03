@@ -19,9 +19,6 @@
         }
         if (theme !== "light" && theme !== "dark") theme = "dark";
         document.documentElement.dataset.theme = theme;
-        if (new URLSearchParams(location.search).has("mobile-preview")) {
-          document.documentElement.classList.add("mobile-preview-mode");
-        }
         document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#13100e" : "#fdfbf8";
       })();
     </script>
@@ -58,7 +55,7 @@
         <span class="intro-float intro-float-dot"></span>
         <span class="intro-float intro-float-diamond"></span>
         <span class="intro-float intro-float-ring"></span>
-        <span class="intro-float intro-float-star">✳</span>
+        <!-- <span class="intro-float intro-float-star">✳</span> -->
       </div>
       <div class="intro-content">
         <span class="intro-mark" aria-hidden="true"><img src="./assets/jr-brand-mark.png" alt="" /></span>
@@ -85,9 +82,6 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="header-actions">
-        <button class="mobile-preview-trigger" type="button" aria-label="Preview the whole website in mobile view" title="Preview mobile view">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2" /><path d="M10 5h4M11 18.5h2" /></svg>
-        </button>
         <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="true">
           <span class="theme-icon" aria-hidden="true">☀</span>
           <span class="theme-label">Light mode</span>
@@ -186,10 +180,6 @@
                   </div>
 
                   <div class="project-portfolio-preview">
-                    <div class="preview-device-toggle" role="group" aria-label="Preview website layout">
-                      <button class="is-active" type="button" data-preview-device="desktop" aria-pressed="true">Desktop</button>
-                      <button type="button" data-preview-device="mobile" aria-pressed="false">Mobile</button>
-                    </div>
                     <div class="project-portfolio-screen">
                       <div class="project-portfolio-screen-top">
                         <span class="screen-dot"></span>
@@ -418,14 +408,6 @@
       <p>Designed with curiosity in Catanduanes, Philippines.</p>
       <p>© 2026 Justine Edwin V. Rull</p>
     </footer>
-    <div class="mobile-preview-modal" id="mobile-preview-modal" role="dialog" aria-modal="true" aria-label="Whole website mobile preview" hidden>
-      <button class="mobile-preview-backdrop" type="button" aria-label="Close mobile preview"></button>
-      <div class="mobile-device-frame">
-        <div class="mobile-device-top" aria-hidden="true"><span></span></div>
-        <button class="mobile-preview-close" type="button" aria-label="Close mobile preview" title="Close preview">×</button>
-        <iframe class="mobile-preview-frame" title="Full website in mobile view" src="about:blank"></iframe>
-      </div>
-    </div>
     <script>
       const themeToggle = document.querySelector(".theme-toggle");
       const themeIcon = themeToggle.querySelector(".theme-icon");
@@ -520,59 +502,6 @@
         projectEntry.focus();
       });
 
-      const previewDeviceToggle = document.querySelector(".preview-device-toggle");
-      const projectPreview = document.querySelector(".project-portfolio-preview");
-      previewDeviceToggle.addEventListener("click", (event) => {
-        const button = event.target.closest("[data-preview-device]");
-        if (!button) return;
-        const isMobile = button.dataset.previewDevice === "mobile";
-        projectPreview.classList.toggle("is-mobile-preview", isMobile);
-        previewDeviceToggle.querySelectorAll("[data-preview-device]").forEach((option) => {
-          const isSelected = option === button;
-          option.classList.toggle("is-active", isSelected);
-          option.setAttribute("aria-pressed", String(isSelected));
-        });
-      });
-
-      const mobilePreviewTrigger = document.querySelector(".mobile-preview-trigger");
-      const mobilePreviewModal = document.querySelector("#mobile-preview-modal");
-      const mobilePreviewFrame = mobilePreviewModal.querySelector(".mobile-preview-frame");
-      const mobilePreviewClose = mobilePreviewModal.querySelector(".mobile-preview-close");
-      const mobilePreviewInertTargets = [
-        document.querySelector(".skip-link"),
-        document.querySelector(".site-header"),
-        document.querySelector("main"),
-        document.querySelector(".site-footer")
-      ];
-      const isMobilePreviewPage = document.documentElement.classList.contains("mobile-preview-mode");
-
-      function closeMobilePreview() {
-        if (mobilePreviewModal.hidden) return;
-        mobilePreviewModal.hidden = true;
-        document.body.classList.remove("mobile-preview-open");
-        mobilePreviewFrame.src = "about:blank";
-        mobilePreviewInertTargets.forEach((target) => { target.inert = false; });
-        mobilePreviewTrigger.focus();
-      }
-
-      if (isMobilePreviewPage) {
-        document.querySelector("#intro-screen").hidden = true;
-        document.body.classList.remove("intro-open");
-      } else {
-        mobilePreviewTrigger.addEventListener("click", () => {
-          mobilePreviewModal.hidden = false;
-          document.body.classList.add("mobile-preview-open");
-          mobilePreviewInertTargets.forEach((target) => { target.inert = true; });
-          mobilePreviewFrame.src = `${window.location.pathname}?mobile-preview=1#home`;
-          mobilePreviewClose.focus();
-        });
-        mobilePreviewClose.addEventListener("click", closeMobilePreview);
-        mobilePreviewModal.querySelector(".mobile-preview-backdrop").addEventListener("click", closeMobilePreview);
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape") closeMobilePreview();
-        });
-      }
-
       const introScreen = document.querySelector("#intro-screen");
       const introSkip = introScreen.querySelector(".intro-skip");
       const introInertTargets = [
@@ -593,15 +522,13 @@
         window.setTimeout(() => { introScreen.hidden = true; }, 550);
       }
 
-      if (!isMobilePreviewPage) {
-        introInertTargets.forEach((target) => { target.inert = true; });
-        introSkip.addEventListener("click", dismissIntro);
-        introSkip.focus();
-        introTimer = window.setTimeout(
-          dismissIntro,
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1200 : 3400
-        );
-      }
+      introInertTargets.forEach((target) => { target.inert = true; });
+      introSkip.addEventListener("click", dismissIntro);
+      introSkip.focus();
+      introTimer = window.setTimeout(
+        dismissIntro,
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1200 : 3400
+      );
 
       document.querySelector("#contact-form").addEventListener("submit", (event) => {
         event.preventDefault();
